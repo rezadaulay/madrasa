@@ -11,16 +11,20 @@ class Classes extends Model
         'name',
         'level_id',
         'teacher_id',
-        'ketua_kelas_id',
+        'class_president_id',
         'schedule',
         'capacity',
         'location',
         'period_id',
     ];
 
+    protected $casts = [
+        'schedule' => 'json',
+    ];
+
     public function level()
     {
-        return $this->belongsTo(Level::class);
+        return $this->belongsTo(Level::class)->orderBy('order', 'asc');
     }
 
     public function teacher()
@@ -28,9 +32,9 @@ class Classes extends Model
         return $this->belongsTo(Teacher::class);
     }
 
-    public function ketuaKelas()
+    public function classPresident()
     {
-        return $this->belongsTo(User::class, 'ketua_kelas_id');
+        return $this->belongsTo(Student::class, 'class_president_id');
     }
 
     public function period()
@@ -40,21 +44,11 @@ class Classes extends Model
 
     public function students()
     {
-        return $this->hasMany(Student::class);
+        return $this->hasMany(Student::class, 'class_id');
     }
 
     public function assessments()
     {
         return $this->hasMany(Assessment::class);
-    }
-
-    public function attendanceSessions()
-    {
-        return $this->hasMany(AttendanceSession::class);
-    }
-
-    public function attendances()
-    {
-        return $this->hasMany(Attendance::class);
     }
 }

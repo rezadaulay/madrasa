@@ -16,7 +16,7 @@ return new class extends Migration
             $table->string('name');
             $table->foreignId('level_id')->constrained()->cascadeOnDelete();
             $table->foreignId('teacher_id')->nullable()->constrained()->nullOnDelete();
-            $table->foreignId('ketua_kelas_id')->nullable()->constrained('users')->nullOnDelete();
+            $table->foreignId('class_president_id')->nullable()->constrained('students')->nullOnDelete();
             $table->text('schedule')->nullable();
             $table->integer('capacity')->nullable();
             $table->string('location')->nullable();

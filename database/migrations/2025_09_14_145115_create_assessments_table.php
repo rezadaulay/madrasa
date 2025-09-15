@@ -23,7 +23,7 @@ return new class extends Migration
 
         Schema::create('assessments', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('assessment_template_id')->constrained()->cascadeOnDelete();
+            // $table->foreignId('assessment_template_id')->constrained()->cascadeOnDelete();
             $table->foreignId('student_id')->constrained()->cascadeOnDelete();
             $table->foreignId('class_id')->constrained()->cascadeOnDelete();
             $table->foreignId('period_id')->constrained()->cascadeOnDelete();

@@ -13,7 +13,7 @@ class Attendance extends Model
     ];
 
     protected $casts = [
-        'status' => 'array',
+        'status' => 'string',
     ];
 
     public function attendanceSession()

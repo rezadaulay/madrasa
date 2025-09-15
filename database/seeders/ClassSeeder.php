@@ -33,7 +33,7 @@ class ClassSeeder extends Seeder
             [
                 'level_id' => $level->id,
                 'teacher_id' => $teacher->id,
-                'ketua_kelas_id' => $ketuaUser->id,
+                // 'class_president_id' => $ketuaUser->id,
                 'period_id' => $period->id,
             ]
         );

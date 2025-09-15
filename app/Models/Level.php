@@ -9,10 +9,17 @@ class Level extends Model
     protected $fillable = [
         'name',
         'description',
-        'default_weights',
+        'assessment_structure',
+        'category',
+        'order',
     ];
 
     protected $casts = [
-        'default_weights' => 'array',
+        'assessment_structure' => 'json',
     ];
+
+    public function classes()
+    {
+        return $this->hasMany(Classes::class);
+    }
 }
