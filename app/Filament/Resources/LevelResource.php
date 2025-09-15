@@ -31,62 +31,64 @@ class LevelResource extends Resource
     {
         return $form
             ->schema([
-                Forms\Components\TextInput::make('name')
+                Forms\Components\Section::make([
+                    Forms\Components\TextInput::make('name')->label('Nama')
                     ->required()
                     ->maxLength(255),
-                Forms\Components\TextInput::make('category')
-                    ->label('Kategori')
-                    ->required(),
-                Forms\Components\TextInput::make('order')
-                    ->label('Urutan')
-                    ->required(),
-                Forms\Components\Textarea::make('description')
-                    ->columnSpanFull(),
-                    Forms\Components\Repeater::make('assessment_structure')
-                    ->label('Aspek Penilaian')
-                    ->columnSpanFull()
-                    ->columns(2)
-                    ->schema([
-                        Forms\Components\TextInput::make('group')
-                            ->label('Group')
-                            ->required(),
+                    Forms\Components\TextInput::make('category')->label('Kategori')
+                        ->label('Kategori')
+                        ->required(),
+                    Forms\Components\TextInput::make('order')->label('Urutan')
+                        ->label('Urutan')
+                        ->required(),
+                    Forms\Components\Textarea::make('description')->label('Deskripsi')
+                        ->columnSpanFull(),
+                        Forms\Components\Repeater::make('assessment_structure')
+                        ->label('Aspek Penilaian')
+                        ->columnSpanFull()
+                        ->columns(2)
+                        ->schema([
+                            Forms\Components\TextInput::make('group')
+                                ->label('Group')
+                                ->required(),
 
-                        Forms\Components\TextInput::make('weight')
-                            ->label('Bobot (Weight)')
-                            ->numeric()
-                            ->minValue(0)
-                            ->maxValue(100)
-                            ->required(),
+                            Forms\Components\TextInput::make('weight')
+                                ->label('Bobot (Weight)')
+                                ->numeric()
+                                ->minValue(0)
+                                ->maxValue(100)
+                                ->required(),
 
-                        Forms\Components\Repeater::make('items')
-                            ->label('Items')
-                            ->columns(2)
-                            ->columnSpanFull()
-                            ->schema([
-                                Forms\Components\TextInput::make('code')
-                                    ->label('Code')
-                                    ->required(),
-                                Forms\Components\TextInput::make('label')
-                                    ->label('Label')
-                                    ->required(),
-                            ])
-                            // ->collapsible()
-                            ->default([])
-                            // ->addButtonLabel('Tambah Item'),
-                    ])
-                    // ->collapsible()
-                    ->default([])
-                    // ->addButtonLabel('Tambah Group')
+                            Forms\Components\Repeater::make('items')
+                                ->label('Items')
+                                ->columns(2)
+                                ->columnSpanFull()
+                                ->schema([
+                                    Forms\Components\TextInput::make('code')
+                                        ->label('Code')
+                                        ->required(),
+                                    Forms\Components\TextInput::make('label')
+                                        ->label('Label')
+                                        ->required(),
+                                ])
+                                // ->collapsible()
+                                ->default([])
+                                // ->addButtonLabel('Tambah Item'),
+                        ])
+                        // ->collapsible()
+                        ->default([])
+                        // ->addButtonLabel('Tambah Group')
 
-                // Forms\Components\KeyValue::make('default_weights')
-                //     ->required()
-                //     ->columns(2)
-                //     ->keyLabel('Keterampilan')
-                //     ->valueLabel('Nilai')
-                //     ->keyPlaceholder('Keterampilan')
-                //     ->valuePlaceholder('Nilai')
-                    // ->keyValidationRules(['required', 'string', 'max:255'])
-                    // ->valueValidationRules(['required', 'numeric']),
+                    // Forms\Components\KeyValue::make('default_weights')
+                    //     ->required()
+                    //     ->columns(2)
+                    //     ->keyLabel('Keterampilan')
+                    //     ->valueLabel('Nilai')
+                    //     ->keyPlaceholder('Keterampilan')
+                    //     ->valuePlaceholder('Nilai')
+                        // ->keyValidationRules(['required', 'string', 'max:255'])
+                        // ->valueValidationRules(['required', 'numeric']),
+                ])->columns(2),
             ]);
     }
 
@@ -94,11 +96,11 @@ class LevelResource extends Resource
     {
         return $table
             ->columns([
-                Tables\Columns\TextColumn::make('name')
+                Tables\Columns\TextColumn::make('name')->label('Nama')
                     ->searchable()->sortable(),
-                Tables\Columns\TextColumn::make('category')
+                Tables\Columns\TextColumn::make('category')->label('Kategori')
                     ->searchable()->sortable(),
-                Tables\Columns\TextColumn::make('order')
+                Tables\Columns\TextColumn::make('order')->label('Urutan')
                     ->searchable()->sortable(),
                 // Tables\Columns\TextColumn::make('created_at')
                 //     ->dateTime()

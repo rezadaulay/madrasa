@@ -14,7 +14,7 @@ Fokus utama aplikasi ini adalah pencatatan data siswa, absensi manual, penilaian
 
 - **Absensi**
   - Absensi per pertemuan dicatat oleh guru/ketua kelas.
-  - Rekap otomatis: hadir, izin, alpa, tanpa keterangan.
+  - Rekap otomatis: hadir, izin, alpa.
   - Persentase kehadiran ditampilkan di KHS.
 
 - **Penilaian**

@@ -1,4 +1,4 @@
-<x-filament::page>
+<x-filament-panels::page>
     {{ $this->form }}
 
     @if($this->templateStructure && $this->scores)
@@ -37,4 +37,4 @@
             </x-filament::button>
         </form>
     @endif
-</x-filament::page>
+</x-filament-panels::page>

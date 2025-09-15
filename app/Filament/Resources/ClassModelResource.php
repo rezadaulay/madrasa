@@ -33,70 +33,74 @@ class ClassModelResource extends Resource
     public static function infolist(Infolist $infolist): Infolist
     {
         return $infolist->schema([
-            Infolists\Components\TextEntry::make('name')->label('Nama')->columnSpanFull(),
-            Infolists\Components\TextEntry::make('level.name')->label('Level'),
-            Infolists\Components\TextEntry::make('teacher.name')->label('Guru'),
-            Infolists\Components\TextEntry::make('classPresident.full_name')->label('Ketua Kelas')->placeholder('-'),
-            Infolists\Components\TextEntry::make('period.name')->label('Periode'),
-            Infolists\Components\RepeatableEntry::make('schedule')
-                ->label('Jadwal')
-                ->columns(3)
-                ->columnSpanFull()
-                ->schema([
-                    Infolists\Components\TextEntry::make('hari')->formatStateUsing(fn($state) => ['monday' => 'Senin', 'tuesday' => 'Selasa', 'wednesday' => 'Rabu', 'thursday' => 'Kamis', 'friday' => 'Jumat', 'saturday' => 'Sabtu', 'sunday' => 'Ahad'][$state]),
-                    Infolists\Components\TextEntry::make('jam_mulai')->formatStateUsing(fn($state) => date('H:i', strtotime($state))),
-                    Infolists\Components\TextEntry::make('jam_selesai')->formatStateUsing(fn($state) => date('H:i', strtotime($state))),
-                ]),
+            Infolists\Components\Section::make([
+                Infolists\Components\TextEntry::make('name')->label('Nama')->columnSpanFull(),
+                Infolists\Components\TextEntry::make('level.name')->label('Level'),
+                Infolists\Components\TextEntry::make('teacher.name')->label('Guru'),
+                Infolists\Components\TextEntry::make('classPresident.full_name')->label('Ketua Kelas')->placeholder('-'),
+                Infolists\Components\TextEntry::make('period.name')->label('Periode'),
+                Infolists\Components\RepeatableEntry::make('schedule')
+                    ->label('Jadwal')
+                    ->columns(3)
+                    ->columnSpanFull()
+                    ->schema([
+                        Infolists\Components\TextEntry::make('hari')->formatStateUsing(fn($state) => ['monday' => 'Senin', 'tuesday' => 'Selasa', 'wednesday' => 'Rabu', 'thursday' => 'Kamis', 'friday' => 'Jumat', 'saturday' => 'Sabtu', 'sunday' => 'Ahad'][$state]),
+                        Infolists\Components\TextEntry::make('jam_mulai')->formatStateUsing(fn($state) => date('H:i', strtotime($state))),
+                        Infolists\Components\TextEntry::make('jam_selesai')->formatStateUsing(fn($state) => date('H:i', strtotime($state))),
+                    ]),
+            ])->columns(2),
         ]);
     }
 
     public static function form(Form $form): Form
     {
         return $form->schema([
-            Forms\Components\TextInput::make('name')->required()->columnSpanFull(),
-            Forms\Components\Select::make('level_id')
-                ->relationship('level', 'name')
-                ->required(),
-            Forms\Components\Select::make('teacher_id')
-                ->relationship('teacher', 'name')
-                ->label('Guru'),
-            // Forms\Components\Select::make('class_president_id')
-            //     ->relationship('classPresident', 'name') // relasi ke students
-            //     ->label('Ketua Kelas')
-            //     ->searchable()
-            //     ->nullable(), // opsional
-            // Forms\Components\TextInput::make('capacity')->numeric(),
-            // Forms\Components\TextInput::make('location'),
-            Forms\Components\Select::make('period_id')
-                ->relationship('period', 'name')
-                ->label('Periode Aktif')
-                ->nullable(),
+            Forms\Components\Section::make([
+                Forms\Components\TextInput::make('name')->required()->columnSpanFull()->label('Nama'),
+                Forms\Components\Select::make('level_id')
+                    ->relationship('level', 'name')
+                    ->required(),
+                Forms\Components\Select::make('teacher_id')
+                    ->relationship('teacher', 'name')
+                    ->label('Guru'),
+                // Forms\Components\Select::make('class_president_id')
+                //     ->relationship('classPresident', 'name') // relasi ke students
+                //     ->label('Ketua Kelas')
+                //     ->searchable()
+                //     ->nullable(), // opsional
+                // Forms\Components\TextInput::make('capacity')->numeric(),
+                // Forms\Components\TextInput::make('location'),
+                Forms\Components\Select::make('period_id')
+                    ->relationship('period', 'name')
+                    ->label('Periode Aktif')
+                    ->nullable(),
 
-            // schedule: hari, jam mulai, jam selesai
-            Forms\Components\Repeater::make('schedule')
-                ->label('Jadwal')
-                ->columns(3)
-                ->columnSpanFull()
-                ->schema([
-                    Forms\Components\Select::make('hari')
-                        ->options([
-                            'monday' => 'Senin',
-                            'tuesday' => 'Selasa',
-                            'wednesday' => 'Rabu',
-                            'thursday' => 'Kamis',
-                            'friday' => 'Jumat',
-                            'saturday' => 'Sabtu',
-                            'sunday' => 'Ahad',
-                        ]),
-                    Forms\Components\TimePicker::make('jam_mulai')
+                // schedule: hari, jam mulai, jam selesai
+                Forms\Components\Repeater::make('schedule')
+                    ->label('Jadwal')
+                    ->columns(3)
+                    ->columnSpanFull()
+                    ->schema([
+                        Forms\Components\Select::make('hari')
+                            ->options([
+                                'monday' => 'Senin',
+                                'tuesday' => 'Selasa',
+                                'wednesday' => 'Rabu',
+                                'thursday' => 'Kamis',
+                                'friday' => 'Jumat',
+                                'saturday' => 'Sabtu',
+                                'sunday' => 'Ahad',
+                            ]),
+                        Forms\Components\TimePicker::make('jam_mulai')
+                            ->seconds(false)
+                            ->label('Jam Mulai')
+                            ->required(),
+                        Forms\Components\TimePicker::make('jam_selesai')
                         ->seconds(false)
-                        ->label('Jam Mulai')
-                        ->required(),
-                    Forms\Components\TimePicker::make('jam_selesai')
-                    ->seconds(false)
-                        ->label('Jam Selesai')
-                        ->required(),
-                ]),
+                            ->label('Jam Selesai')
+                            ->required(),
+                    ]),
+            ])->columns(2),
         ]);
     }
 
@@ -104,7 +108,7 @@ class ClassModelResource extends Resource
     {
         return $table
             ->columns([
-                Tables\Columns\TextColumn::make('name')->sortable()->searchable(),
+                Tables\Columns\TextColumn::make('name')->sortable()->searchable()->label('Nama'),
                 Tables\Columns\TextColumn::make('level.name')->label('Level'),
                 Tables\Columns\TextColumn::make('teacher.name')->label('Guru'),
                 Tables\Columns\TextColumn::make('classPresident.full_name')->label('Ketua Kelas')->placeholder('-'),

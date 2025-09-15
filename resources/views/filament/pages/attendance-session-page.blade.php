@@ -1,4 +1,12 @@
-<x-filament::page>
+<x-filament-panels::page>
+
+    <x-filament::section>
+        {{-- <x-slot name="heading">
+            Input Absensi
+        </x-slot> --}}
+        <div class="space-y-6">
+
+
     {{ $this->form }}
 
     @if($this->attendanceData)
@@ -16,11 +24,11 @@
                             <tr class="border-t">
                                 <td class="p-2">{{ $row['name'] }}</td>
                                 <td class="p-2">
-                                    <select wire:model="attendanceData.{{ $index }}.status" class="border rounded p-1">
+                                    <select wire:model="attendanceData.{{ $index }}.status" class="border rounded p-1" style="width: 100%;">
                                         <option value="hadir">Hadir</option>
                                         <option value="izin">Izin</option>
                                         <option value="alpa">Alpa</option>
-                                        <option value="tanpa_keterangan">Tanpa Keterangan</option>
+                                        {{-- <option value="tanpa_keterangan">Tanpa Keterangan</option> --}}
                                     </select>
                                 </td>
                             </tr>
@@ -28,10 +36,13 @@
                     </tbody>
                 </table>
 
-                <x-filament::button type="submit" style="margin-top: 10px;">
+                <x-filament::button wire:click="save" type="button" style="margin-top: 10px;" wire:confirm="Apakah Anda yakin ingin menyimpan absensi?">
                     Simpan Absensi
                 </x-filament::button>
             </form>
         </div>
     @endif
-</x-filament::page>
+
+        </div>
+    </x-filament::section>
+</x-filament-panels::page>

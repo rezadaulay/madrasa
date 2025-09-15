@@ -33,40 +33,43 @@ class TeacherResource extends Resource
     {
         return $form
             ->schema([
-                // Forms\Components\TextInput::make('user_id')
-                //     ->numeric(),
-                Forms\Components\TextInput::make('name')
+                Forms\Components\Section::make([
+
+                    // Forms\Components\TextInput::make('user_id')
+                    //     ->numeric(),
+                    Forms\Components\TextInput::make('name')
                     ->label('Nama Lengkap')
                     ->required()
                     ->maxLength(255),
-                Forms\Components\TextInput::make('phone')
-                    ->label('No. HP')
-                    ->tel()
-                    ->required()
-                    // ->unique(ignoreRecord: true, table: Teacher::class, column: 'phone')
-                    ->unique(table: User::class, column: 'phone', modifyRuleUsing: fn (Teacher | null $record, Unique $rule) => $record ? $rule->whereNot('id', $record->user_id) : null),
-                Forms\Components\Textarea::make('bio')
-                    ->label('Bio')
-                    ->columnSpanFull(),
+                    Forms\Components\TextInput::make('phone')
+                        ->label('No. HP')
+                        ->tel()
+                        ->required()
+                        // ->unique(ignoreRecord: true, table: Teacher::class, column: 'phone')
+                        ->unique(table: User::class, column: 'phone', modifyRuleUsing: fn (Teacher | null $record, Unique $rule) => $record ? $rule->whereNot('id', $record->user_id) : null),
+                    Forms\Components\Textarea::make('bio')
+                        ->label('Bio')
+                        ->columnSpanFull(),
 
-                    Forms\Components\Fieldset::make('Akun Login')
-                    ->schema([
-                        // Forms\Components\TextInput::make('user.name')
-                        //     ->label('Nama User')
-                        //     ->required(),
-                        Forms\Components\TextInput::make('user.email')
-                            ->label('Email')
-                            ->required()
-                            ->email()
-                            ->unique(table: User::class, column: 'email', modifyRuleUsing: fn (Teacher | null $record, Unique $rule) => $record ? $rule->whereNot('id', $record->user_id) : null),
-                        Forms\Components\TextInput::make('user.password')
-                            ->label('Password')
-                            ->password()
-                            ->required(fn (string $operation): bool => $operation === 'create')
-                            ->dehydrateStateUsing(fn($state) => !empty($state) ? bcrypt($state) : null)
-                            ->dehydrated(fn($state) => filled($state)),
-                    ])
-                    ->columns(2),
+                        Forms\Components\Fieldset::make('Akun Login')
+                        ->schema([
+                            // Forms\Components\TextInput::make('user.name')
+                            //     ->label('Nama User')
+                            //     ->required(),
+                            Forms\Components\TextInput::make('user.email')
+                                ->label('Email')
+                                ->required()
+                                ->email()
+                                ->unique(table: User::class, column: 'email', modifyRuleUsing: fn (Teacher | null $record, Unique $rule) => $record ? $rule->whereNot('id', $record->user_id) : null),
+                            Forms\Components\TextInput::make('user.password')
+                                ->label('Password')
+                                ->password()
+                                ->required(fn (string $operation): bool => $operation === 'create')
+                                ->dehydrateStateUsing(fn($state) => !empty($state) ? bcrypt($state) : null)
+                                ->dehydrated(fn($state) => filled($state)),
+                        ])
+                        ->columns(2),
+                ])->columns(2),
             ]);
     }
 

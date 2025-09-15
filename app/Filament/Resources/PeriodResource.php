@@ -31,15 +31,17 @@ class PeriodResource extends Resource
     {
         return $form
             ->schema([
-                Forms\Components\TextInput::make('name')
+                Forms\Components\Section::make([
+                    Forms\Components\TextInput::make('name')->label('Nama')
                     ->required()
                     ->maxLength(255),
-                Forms\Components\DatePicker::make('start_date')
-                    ->required(),
-                Forms\Components\DatePicker::make('end_date')
-                    ->required(),
-                Forms\Components\Toggle::make('is_active')
-                    ->required(),
+                    Forms\Components\DatePicker::make('start_date')->label('Tanggal Mulai')
+                        ->required(),
+                    Forms\Components\DatePicker::make('end_date')->label('Tanggal Akhir')
+                        ->required(),
+                    Forms\Components\Toggle::make('is_active')->label('Status')
+                        ->required(),
+                ])->columns(2),
             ]);
     }
 
@@ -47,15 +49,15 @@ class PeriodResource extends Resource
     {
         return $table
             ->columns([
-                Tables\Columns\TextColumn::make('name')
+                Tables\Columns\TextColumn::make('name')->label('Nama')
                     ->searchable()->sortable(),
-                Tables\Columns\TextColumn::make('start_date')
+                Tables\Columns\TextColumn::make('start_date')->label('Tanggal Mulai')
                     ->date()
                     ->sortable(),
-                Tables\Columns\TextColumn::make('end_date')
+                Tables\Columns\TextColumn::make('end_date')->label('Tanggal Akhir')
                     ->date()
                     ->sortable(),
-                Tables\Columns\IconColumn::make('is_active')
+                Tables\Columns\IconColumn::make('is_active')->label('Status')
                     ->boolean(),
                 // Tables\Columns\TextColumn::make('created_at')
                 //     ->dateTime()

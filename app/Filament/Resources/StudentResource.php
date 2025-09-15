@@ -35,15 +35,17 @@ class StudentResource extends Resource
     {
         return $infolist
             ->schema([
-                Infolists\Components\TextEntry::make('student_number')->label('NIS')->copyable(),
-                Infolists\Components\TextEntry::make('full_name')->label('Nama')->copyable(),
-                Infolists\Components\TextEntry::make('phone')->label('No. HP'),
-                Infolists\Components\TextEntry::make('status')->label('Status')->badge()->color(fn($state) => $state === 'active' ? 'success' : 'secondary'),
-                Infolists\Components\TextEntry::make('class.name')->label('Kelas')->placeholder('-'),
-                Infolists\Components\TextEntry::make('class.period.name')->label('Periode')->placeholder('-'),
-                Infolists\Components\TextEntry::make('address')->label('Alamat')->placeholder('-'),
-                Infolists\Components\TextEntry::make('notes')->label('Catatan')->placeholder('-'),
-                // Infolists\Components\TextEntry::make('bio')->label('Bio')->placeholder('-'),
+                Infolists\Components\Section::make([
+                    Infolists\Components\TextEntry::make('student_number')->label('NIS')->copyable(),
+                    Infolists\Components\TextEntry::make('full_name')->label('Nama')->copyable(),
+                    Infolists\Components\TextEntry::make('phone')->label('No. HP'),
+                    Infolists\Components\TextEntry::make('status')->label('Status')->badge()->color(fn($state) => $state === 'active' ? 'success' : 'secondary'),
+                    Infolists\Components\TextEntry::make('class.name')->label('Kelas')->placeholder('-'),
+                    Infolists\Components\TextEntry::make('class.period.name')->label('Periode')->placeholder('-'),
+                    Infolists\Components\TextEntry::make('address')->label('Alamat')->placeholder('-'),
+                    Infolists\Components\TextEntry::make('notes')->label('Catatan')->placeholder('-'),
+                    // Infolists\Components\TextEntry::make('bio')->label('Bio')->placeholder('-'),
+                ])->columns(2),
             ]);
     }
 
@@ -51,60 +53,62 @@ class StudentResource extends Resource
     {
         return $form
             ->schema([
-                Forms\Components\TextInput::make('full_name')
+                Forms\Components\Section::make([
+                    Forms\Components\TextInput::make('full_name')
                     ->required()
                     ->label('Nama Lengkap')
                     ->columnSpanFull()
                     ->maxLength(255),
-                Forms\Components\TextInput::make('phone')
-                        ->label('No. HP')
-                        ->tel()
-                        ->required()
-                        // ->unique(ignoreRecord: true, table: Student::class, column: 'phone')
-                        ->unique(table: User::class, column: 'phone', modifyRuleUsing: fn (Student | null $record, Unique $rule) => $record ? $rule->whereNot('id', $record->user_id) : null),
-                        // ->maxLength(255),
-                Forms\Components\Select::make('status')
-                    ->options([
-                        'active' => 'Active',
-                        'inactive' => 'Inactive',
-                    ])
-                    ->default('active'),
-                Forms\Components\Select::make('class_id')
-                    ->label('Kelas')
-                    ->relationship('class', 'name')
-                    ->required()->columnSpanFull(),
-                Forms\Components\Textarea::make('address')
-                        ->label('Alamat')
+                    Forms\Components\TextInput::make('phone')
+                            ->label('No. HP')
+                            ->tel()
+                            ->required()
+                            // ->unique(ignoreRecord: true, table: Student::class, column: 'phone')
+                            ->unique(table: User::class, column: 'phone', modifyRuleUsing: fn (Student | null $record, Unique $rule) => $record ? $rule->whereNot('id', $record->user_id) : null),
+                            // ->maxLength(255),
+                    Forms\Components\Select::make('status')
+                        ->options([
+                            'active' => 'Active',
+                            'inactive' => 'Inactive',
+                        ])
+                        ->default('active'),
+                    Forms\Components\Select::make('class_id')
+                        ->label('Kelas')
+                        ->relationship('class', 'name')
+                        ->required()->columnSpanFull(),
+                    Forms\Components\Textarea::make('address')
+                            ->label('Alamat')
+                            ->columnSpanFull()
+                            ->maxLength(255),
+                        // Forms\Components\FileUpload::make('photo_url')
+                        //     ->image(),
+                    Forms\Components\Textarea::make('notes')
+                        ->label('Catatan')
                         ->columnSpanFull()
                         ->maxLength(255),
-                    // Forms\Components\FileUpload::make('photo_url')
-                    //     ->image(),
-                Forms\Components\Textarea::make('notes')
-                    ->label('Catatan')
-                    ->columnSpanFull()
-                    ->maxLength(255),
-                    // Forms\Components\Textarea::make('bio')
-                    // ->label('Bio')
-                    // ->columnSpanFull(),
+                        // Forms\Components\Textarea::make('bio')
+                        // ->label('Bio')
+                        // ->columnSpanFull(),
 
-                    // Forms\Components\Fieldset::make('Akun Login')
-                    // ->schema([
-                        // Forms\Components\TextInput::make('user.name')
-                        //     ->label('Nama User')
-                        //     ->required(),
-                        // Forms\Components\TextInput::make('user.email')
-                        //     ->label('Email')
-                        //     ->required()
-                        //     ->email()
-                        //     ->unique(table: User::class, column: 'email', modifyRuleUsing: fn (Student | null $record, Unique $rule) => $record ? $rule->whereNot('id', $record->user_id) : null),
-                        // Forms\Components\TextInput::make('user.password')
-                        //     ->label('Password')
-                        //     ->password()
-                        //     ->required(fn (string $operation): bool => $operation === 'create')
-                        //     ->dehydrateStateUsing(fn($state) => !empty($state) ? bcrypt($state) : null)
-                        //     ->dehydrated(fn($state) => filled($state)),
-                    // ])
-                    // ->columns(2),
+                        // Forms\Components\Fieldset::make('Akun Login')
+                        // ->schema([
+                            // Forms\Components\TextInput::make('user.name')
+                            //     ->label('Nama User')
+                            //     ->required(),
+                            // Forms\Components\TextInput::make('user.email')
+                            //     ->label('Email')
+                            //     ->required()
+                            //     ->email()
+                            //     ->unique(table: User::class, column: 'email', modifyRuleUsing: fn (Student | null $record, Unique $rule) => $record ? $rule->whereNot('id', $record->user_id) : null),
+                            // Forms\Components\TextInput::make('user.password')
+                            //     ->label('Password')
+                            //     ->password()
+                            //     ->required(fn (string $operation): bool => $operation === 'create')
+                            //     ->dehydrateStateUsing(fn($state) => !empty($state) ? bcrypt($state) : null)
+                            //     ->dehydrated(fn($state) => filled($state)),
+                        // ])
+                        // ->columns(2),
+                ])->columns(2),
             ]);
     }
 
@@ -129,6 +133,7 @@ class StudentResource extends Resource
         ])
         ->defaultSort('student_number', 'asc')
         ->actions([
+            Tables\Actions\ViewAction::make(),
             Tables\Actions\EditAction::make(),
             Tables\Actions\DeleteAction::make(),
         ])
