@@ -1,7 +1,14 @@
-# Mosqube
+# Madrasa
 
-**Mosqube** adalah aplikasi manajemen siswa, absensi, dan penilaian untuk kelas Tahsin & Tartil.  
+**Madrasa** adalah aplikasi manajemen siswa, absensi, dan penilaian untuk kelas Tahsin & Tartil.  
 Fokus utama aplikasi ini adalah pencatatan data siswa, absensi manual, penilaian akhir periode, dan pembuatan **KHS (Kartu Hasil Studi)** secara otomatis.
+
+Proyek ini merupakan bagian dari ekosistem **Mosqube**, sebuah inisiatif untuk menyediakan sistem manajemen bagi masjid, seperti:
+- Sistem kupon kurban  
+- Tools kampanye untuk menarik infaq  
+- Manajemen kebutuhan dan kegiatan masjid  
+- Dan lain sebagainya
+
 
 ---
 
@@ -25,8 +32,6 @@ Fokus utama aplikasi ini adalah pencatatan data siswa, absensi manual, penilaian
 
 - **KHS (Kartu Hasil Studi)**
   - Ringkasan nilai & absensi per periode.
-  - Bisa diakses siswa lewat dashboard.
-  - Export PDF.
 
 - **Role-based Access**
   - Super Admin: full access.
@@ -34,6 +39,7 @@ Fokus utama aplikasi ini adalah pencatatan data siswa, absensi manual, penilaian
   - Guru: absensi & input nilai.
   - Ketua kelas: absensi.
   - Siswa: lihat absensi & KHS.
+
 
 ---
 
@@ -57,31 +63,31 @@ Fokus utama aplikasi ini adalah pencatatan data siswa, absensi manual, penilaian
 ## ⚡ Instalasi
 
 1. Clone repository:
-   ```bash
+```bash
    git clone https://github.com/your-org/mosqube.git
    cd mosqube
 ````
 
 2. Install dependency:
 
-   ```bash
+```bash
    composer install
-   ```
+```
 
 3. Setup environment:
 
-   ```bash
+```bash
    cp .env.example .env
    php artisan key:generate
-   ```
+```
 
 4. Konfigurasi database di file `.env`.
 
 5. Migrasi & seed data awal:
 
-   ```bash
+```bash
    php artisan migrate --seed
-   ```
+```
 
    Seeder akan membuat:
 
@@ -90,9 +96,9 @@ Fokus utama aplikasi ini adalah pencatatan data siswa, absensi manual, penilaian
 
 6. Jalankan server:
 
-   ```bash
+```bash
    php artisan serve
-   ```
+```
 
 ---
 
@@ -114,6 +120,21 @@ Fokus utama aplikasi ini adalah pencatatan data siswa, absensi manual, penilaian
 4. **Penilaian akhir** → Guru input nilai sesuai template indikator.
 5. **KHS** → Sistem menghitung nilai, predikat, & absensi → siswa bisa unduh PDF.
 
+
+---
+## 📈 Rencana Ke Depan (Future Plans)
+* **KHS (Kartu Hasil Studi)**
+  - Ringkasan nilai & absensi per periode.
+  - Bisa diakses siswa lewat dashboard.
+  - Export PDF dan Excel.
+
+* **Integrasi WhatsApp** dengan [expressjs-baileys](https://github.com/rezadaulay/expressjs-baileys) untuk:
+
+  * Notifikasi batas absensi
+  * Reminder absen harian
+  * Reminder ujian
+  * Notifikasi hasil nilai/KHS
+  * Reset / lupa password via WhatsApp
 ---
 
 ## 👩‍💻 Kontribusi
@@ -139,5 +160,3 @@ Fokus utama aplikasi ini adalah pencatatan data siswa, absensi manual, penilaian
 ## 📜 Lisensi
 
 Proyek ini menggunakan lisensi MIT.
-
-```
