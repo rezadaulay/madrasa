@@ -32,6 +32,8 @@ class AttendanceRecapPage extends Page implements Forms\Contracts\HasForms
     public array $editingAttendanceData = [];
     public bool $showEditModal = false;
 
+    protected static ?int $navigationSort = 3;
+
     protected function getHeaderActions(): array
     {
         return [

@@ -116,9 +116,9 @@ class StudentResource extends Resource
     {
         return $table
         ->columns([
-            Tables\Columns\TextColumn::make('student_number')->label('NIS')->copyable()->sortable(),
-            Tables\Columns\TextColumn::make('full_name')->label('Nama')->copyable()->sortable(),
-            Tables\Columns\TextColumn::make('phone')->copyable()->sortable(),
+            Tables\Columns\TextColumn::make('student_number')->label('NIS')->copyable()->sortable()->searchable(),
+            Tables\Columns\TextColumn::make('full_name')->label('Nama')->copyable()->sortable()->searchable(),
+            Tables\Columns\TextColumn::make('phone')->copyable()->sortable()->searchable(),
             Tables\Columns\TextColumn::make('status')->badge()->color(fn($state) => $state === 'active' ? 'success' : 'secondary')->sortable(),
             Tables\Columns\TextColumn::make('class.name')->label('Kelas'),
             Tables\Columns\TextColumn::make('class.period.name')->label('Periode'),

@@ -24,6 +24,8 @@ class AttendanceSessionPage extends Page implements Forms\Contracts\HasForms
     public string $notes = '';
     public string $date;
 
+    protected static ?int $navigationSort = 4;
+
     public function mount(): void
     {
         $this->date = now()->format('Y-m-d');

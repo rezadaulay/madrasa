@@ -38,11 +38,24 @@ class LevelResource extends Resource
                     Forms\Components\TextInput::make('category')->label('Kategori')
                         ->label('Kategori')
                         ->required(),
+                    Forms\Components\Toggle::make('use_daily_score')->label('Gunakan Nilai Harian')
+                        ->label('Gunakan Nilai Harian')
+                        ->required(),
                     Forms\Components\TextInput::make('order')->label('Urutan')
                         ->label('Urutan')
                         ->required(),
                     Forms\Components\Textarea::make('description')->label('Deskripsi')
                         ->columnSpanFull(),
+                    Forms\Components\Section::make('Aturan Kelulusan')
+                        ->schema([
+                            Forms\Components\TextInput::make('passing_rules.min_average_score')
+                                ->numeric()->default(75)
+                                ->label('Minimal Nilai Rata-rata'),
+
+                            Forms\Components\TextInput::make('passing_rules.min_attendance_percentage')
+                                ->numeric()->default(80)
+                                ->label('Minimal Persentase Kehadiran (%)'),
+                        ])->columns(2),
                         Forms\Components\Repeater::make('assessment_structure')
                         ->label('Aspek Penilaian')
                         ->columnSpanFull()
