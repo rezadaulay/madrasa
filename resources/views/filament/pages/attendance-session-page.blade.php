@@ -12,7 +12,8 @@
     @if($this->attendanceData)
         <div class="mt-6">
             <form wire:submit.prevent="save">
-                <table class="w-full border">
+                <div class="overflow-x-auto border rounded-xl">
+                  <table class="min-w-full divide-y divide-gray-200" style="width: 100%;">
                     <thead>
                         <tr class="bg-gray-100">
                             <th class="p-2">Nama Siswa</th>
@@ -24,17 +25,20 @@
                             <tr class="border-t">
                                 <td class="p-2">{{ $row['name'] }}</td>
                                 <td class="p-2">
-                                    <select wire:model="attendanceData.{{ $index }}.status" class="border rounded p-1" style="width: 100%;">
-                                        <option value="hadir">Hadir</option>
-                                        <option value="izin">Izin</option>
-                                        <option value="alpa">Alpa</option>
-                                        {{-- <option value="tanpa_keterangan">Tanpa Keterangan</option> --}}
-                                    </select>
+                                    <x-filament::input.wrapper>
+                                        <x-filament::input.select wire:model="attendanceData.{{ $index }}.status">
+                                            <option value="hadir">Hadir</option>
+                                            <option value="izin">Izin</option>
+                                            <option value="alpa">Alpa</option>
+                                            {{-- <option value="tanpa_keterangan">Tanpa Keterangan</option> --}}
+                                        </x-filament::input.select>
+                                    </x-filament::input.wrapper>
                                 </td>
                             </tr>
                         @endforeach
                     </tbody>
                 </table>
+                </div>
 
                 <x-filament::button wire:click="save" type="button" style="margin-top: 10px;" wire:confirm="Apakah Anda yakin ingin menyimpan absensi?">
                     Simpan Absensi

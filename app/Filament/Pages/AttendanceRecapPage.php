@@ -5,11 +5,13 @@ use App\Models\Attendance;
 use App\Models\AttendanceSession;
 use App\Models\Classes;
 use App\Models\Student;
+use Carbon\Carbon;
 use Filament\Forms;
 use Filament\Forms\Form;
 use Filament\Pages\Page;
 use Illuminate\Support\Facades\Auth;
 use Filament\Actions\Action;
+use Filament\Notifications\Notification;
 
 class AttendanceRecapPage extends Page implements Forms\Contracts\HasForms
 {
@@ -23,7 +25,12 @@ class AttendanceRecapPage extends Page implements Forms\Contracts\HasForms
     public ?int $class_id = null;
     public ?int $student_id = null;
     public array $recapData = [];
-    public ?string $mode = 'summary'; // summary | sessions | student
+    public ?string $mode = 'summary'; // summary | sessions | detail_student
+
+    // State untuk editing
+    public ?int $editingSessionId = null;
+    public array $editingAttendanceData = [];
+    public bool $showEditModal = false;
 
     protected function getHeaderActions(): array
     {
@@ -159,6 +166,109 @@ class AttendanceRecapPage extends Page implements Forms\Contracts\HasForms
                 ];
             })->toArray();
         }
+    }
+
+    public function closeEditModal(): void
+    {
+        $this->showEditModal = false;
+        $this->dispatch('close-modal', id: 'edit-attendance-modal');
+    }
+
+    public function editSession($sessionId): void
+    {
+        // $user = Auth::user();
+        // if (!$user->hasAnyRole(['guru','staff','super_admin'])) return;
+
+        // $this->editingSessionId = $sessionId;
+        // $session = AttendanceSession::with('attendances.student')->findOrFail($sessionId);
+
+        // $this->editingAttendanceData = $session->attendances->map(fn($a)=>[
+        //     'attendance_id' => $a->id,
+        //     'student_id' => $a->student_id,
+        //     'name' => $a->student->full_name,
+        //     'status' => $a->status,
+        // ])->toArray();
+
+        $user = Auth::user();
+        if (!$user->hasAnyRole(['guru','staff','super_admin'])) return;
+
+        $this->editingSessionId = $sessionId;
+        $session = AttendanceSession::with('attendances.student')->findOrFail($sessionId);
+
+        $this->editingAttendanceData = $session->attendances->map(fn($a)=>[
+            'session_date' => Carbon::parse($session->session_date)->translatedFormat('d F Y'),
+            'attendance_id' => $a->id,
+            'student_id' => $a->student_id,
+            'name' => $a->student->full_name,
+            'status' => $a->status,
+        ])->toArray();
+
+        $this->showEditModal = true;
+
+        $this->dispatch('open-modal', id: 'edit-attendance-modal');
+
+    }
+
+    public function updateSession(): void
+    {
+        // if (!$this->editingSessionId) return;
+
+        // foreach ($this->editingAttendanceData as $row) {
+        //     Attendance::where('id',$row['attendance_id'])
+        //         ->update(['status' => $row['status']]);
+        // }
+
+        // $this->editingSessionId = null;
+        // $this->editingAttendanceData = [];
+
+        // $this->loadRecap();
+
+        // Notification::make()
+        //     ->title('Absensi berhasil diperbarui')
+        //     ->success()
+        //     ->send();
+        if (!$this->editingSessionId) return;
+
+        foreach ($this->editingAttendanceData as $row) {
+            Attendance::where('id',$row['attendance_id'])
+                ->update(['status' => $row['status']]);
+        }
+
+        $this->editingSessionId = null;
+        $this->editingAttendanceData = [];
+        // $this->showEditModal = false;
+        $this->closeEditModal();
+        $this->loadRecap();
+
+        Notification::make()
+            ->title('Absensi berhasil diperbarui')
+            ->success()
+            ->send();
+    }
+
+    public function deleteSession($sessionId): void
+    {
+        $user = Auth::user();
+        if (!$user->hasAnyRole(['guru','staff','super_admin'])) {
+            return;
+        }
+
+        $session = AttendanceSession::with('class')->findOrFail($sessionId);
+
+        // Validasi: guru hanya bisa hapus sesi miliknya
+        if ($user->hasRole('guru') && $session->class->teacher_id !== $user->teacher?->id) {
+            return;
+        }
+
+        $session->attendances()->delete();
+        $session->delete();
+
+        $this->loadRecap();
+
+        Notification::make()
+            ->title('Sesi absensi berhasil dihapus')
+            ->success()
+            ->send();
     }
 }
 

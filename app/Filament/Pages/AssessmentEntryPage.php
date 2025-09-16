@@ -21,17 +21,33 @@ class AssessmentEntryPage extends Page implements Forms\Contracts\HasForms
     public ?array $templateStructure = null;
     public array $scores = [];
 
+    public function editSession($sessionId): void
+    {}
+
     public function form(Form $form): Form
     {
-        return $form->schema([
-            Forms\Components\Select::make('class_id')
-                ->label('Kelas')
-                ->options(Classes::where('teacher_id', Auth::user()->teacher?->id)
-                    ->pluck('name','id'))
-                ->reactive()
-                ->afterStateUpdated(fn() => $this->loadTemplate())
-                ->required(),
-        ]);
+        $user = Auth::user();
+        if ($user->hasRole('guru')) {
+            return $form->schema([
+                Forms\Components\Select::make('class_id')
+                    ->label('Kelas')
+                    ->options(Classes::where('teacher_id', Auth::user()->teacher?->id)
+                        ->pluck('name','id'))
+                    ->reactive()
+                    ->afterStateUpdated(fn() => $this->loadTemplate())
+                    ->required(),
+            ]);
+        } elseif ($user->hasRole('staff') || $user->hasRole('super_admin')) {
+            return $form->schema([
+                Forms\Components\Select::make('class_id')
+                    ->label('Kelas')
+                    ->options(Classes::pluck('name','id'))
+                    ->reactive()
+                    ->afterStateUpdated(fn() => $this->loadTemplate())
+                    ->required(),
+            ]);
+        }
+
     }
 
     public function loadTemplate(): void
@@ -41,20 +57,15 @@ class AssessmentEntryPage extends Page implements Forms\Contracts\HasForms
         $class = Classes::find($this->class_id);
         $period = Period::where('is_active', true)->first();
 
-        $template = AssessmentTemplate::where('level_id', $class->level_id)
-            ->where(function($q) use ($period) {
-                $q->whereNull('period_id')
-                  ->orWhere('period_id', $period->id);
-            })
-            ->first();
+        $template = $class->level->assessment_structure;
 
         if ($template) {
-            $this->templateStructure = $template->structure;
+            $this->templateStructure = $template;
             $students = Student::where('class_id', $this->class_id)->get();
 
             $this->scores = $students->mapWithKeys(function($s) use ($template) {
                 $items = [];
-                foreach ($template->structure as $group) {
+                foreach ($template as $group) {
                     foreach ($group['items'] as $item) {
                         $items[$item['code']] = null;
                     }
@@ -71,10 +82,10 @@ class AssessmentEntryPage extends Page implements Forms\Contracts\HasForms
     {
         $class = Classes::find($this->class_id);
         $period = Period::where('is_active', true)->first();
-        $template = AssessmentTemplate::where('level_id', $class->level_id)->first();
+        $template = $class->level->assessment_structure;
 
         foreach ($this->scores as $studentId => $row) {
-            $final = $this->calculateFinal($row['items'], $template->structure);
+            $final = $this->calculateFinal($row['items'], $template);
             $predicate = $this->getPredicate($final);
 
             Assessment::updateOrCreate(
